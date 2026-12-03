@@ -1,4 +1,5 @@
 "use server";
+import { buildRestaurantContactWhatsAppLink } from "@/lib/whatsapp";
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -186,7 +187,16 @@ export async function updateRestaurant(
 ): Promise<VendorActionState> {
   const { restaurant } = await requireVendorManager();
   const db = await createClient();
+  const contactSettingsShown = value(form, "contact_settings_ready") === "1";
+  if (contactSettingsShown && checked(form, "whatsapp_public") &&
+      !buildRestaurantContactWhatsAppLink(value(form, "whatsapp"), "")) {
+    return { error: "Indiquez un numéro WhatsApp professionnel valide avant de l’afficher." };
+  }
   const payload = {
+    ...(contactSettingsShown ? {
+      whatsapp_public: checked(form, "whatsapp_public"),
+      accepts_messages: checked(form, "accepts_messages"),
+    } : {}),
     name: value(form, "name"),
     description: value(form, "description"),
     phone: value(form, "phone") || null,
@@ -234,6 +244,8 @@ export async function updateRestaurant(
       };
   }
   revalidatePath("/vendor/restaurant");
+  revalidatePath("/restaurants/[slug]", "page");
+  revalidatePath("/account/messages");
   return { ok: true, message: "Modification enregistrée." };
 }
 export async function toggleRestaurantPause() {

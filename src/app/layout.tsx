@@ -4,6 +4,7 @@ import { ToastProvider } from '@/components/toast-provider';
 import { NavigationFeedback } from '@/components/navigation-feedback';
 import { siteConfig } from '@/config/site';
 import './globals.css';
+import './conversation.css';
 import './marketplace.css';
 import '@fontsource-variable/manrope';
 import './storefront-redesign.css';

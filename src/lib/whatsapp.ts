@@ -24,3 +24,13 @@ export function buildRestaurantOrderWhatsAppLink(input: {
   const message = `Bonjour ${input.restaurantName || "restaurant"},\n\nVous avez une nouvelle commande Come & Eat ✅\n\nRéférence : ${input.reference}\n\nClient : ${input.customerName}\nTéléphone : ${input.customerPhone}\n\nMode : ${input.fulfillment === "delivery" ? "Livraison" : "Retrait"}\nZone : ${input.zone || "—"}\nAdresse : ${input.address || "—"}\nInstructions : ${input.instructions || "Aucune"}\n\nCommande :\n${items}\n\nMontant : ${formatPrice(input.amount)}\n\n${payment}\n\nMerci de consulter votre espace vendeur pour traiter la commande.`;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+
+/** Only pass a number the restaurant agreed to publish. */
+export function buildRestaurantContactWhatsAppLink(value: unknown, restaurantName: string) {
+  const raw = typeof value === "string" ? value.trim() : "";
+  if (!/^\+?[0-9() .-]+$/.test(raw)) return "";
+  const number = normalizeWhatsAppNumber(raw);
+  if (!/^[1-9]\d{7,14}$/.test(number)) return "";
+  if (number.startsWith("225") && !/^2250[157]\d{8}$/.test(number)) return "";
+  return `https://wa.me/${number}?text=${encodeURIComponent(`Bonjour ${restaurantName}, j’ai une question depuis Come & Eat.`)}`;
+}

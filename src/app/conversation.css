@@ -1,0 +1,9 @@
+.conversation-inbox {display:grid;gap:0.75rem;margin-block:1rem 1.5rem}
+.conversation-list-item {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;padding:1rem;border:1px solid #e5e5e5;border-radius:0.9rem;overflow-wrap:anywhere}
+.conversation-list-item small {display:block;margin-top:0.3rem}
+.conversation-unread {border-radius:2rem;background:#161616;color:white;padding:0.25rem 0.7rem;font-size:0.85rem}
+.conversation-thread {max-width:54rem;overflow-wrap:anywhere}
+.conversation-messages {display:grid;gap:0.7rem;list-style:none;margin-block:1rem;padding:0}
+.conversation-messages li {width:fit-content;max-width:90%;padding:0.85rem 1rem;border-radius:1rem;background:#f4f1ed}
+.conversation-messages li.mine {justify-self:end;background:#fce7de}
+.conversation-messages p {white-space:pre-wrap;margin:0.25rem 0}

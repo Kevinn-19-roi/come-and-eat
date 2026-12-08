@@ -24,3 +24,15 @@
 ## Passage en ligne
 
 Connecter le projet Supabase de Come & Eat (`pazddhyqojhrdinaqryu`) avec les droits autorisés, confirmer l’historique et la possibilité de récupération, puis appliquer sur une base de recette la seule migration de ce lot. Vérifier le trajet client → restaurant → client, l’échec d’accès depuis un autre restaurant, et le lien WhatsApp d’un établissement volontaire sans envoyer de message externe. Tant que les deux parcours ne sont pas validés sous Auth, ne pas fusionner : `main` déclenche le déploiement de production. Après publication autorisée, activer les canaux pour les restaurants concernés, avec leur accord.
+
+## Recette du 8 décembre
+
+- Le projet de production est accessible : les 19 migrations précédentes sont enregistrées, dont la validation et les suspensions. Les tables de messagerie n’y étaient pas installées au moment de la vérification. Aucun changement n’a été fait en production.
+- Sur PostgreSQL 17, Supabase Auth et PostgREST isolés, les migrations ont été rejouées sans importer de données réelles. Les comptes fictifs client et restaurant ont échangé un message ; un autre restaurant n’a pas vu le fil. Le lien WhatsApp suit le réglage du bon établissement et aucun message WhatsApp n’a été envoyé.
+- Le numéro WhatsApp opérationnel reste disponible pour le gestionnaire du restaurant et l’administration. Le site public ne le révèle via la fonction de contact que si l’établissement l’a autorisé. La seconde migration retire aussi la lecture directe de cette colonne pour les rôles web ordinaires. Aucun numéro ni autre donnée n’est effacé.
+
+### Ordre de déploiement
+
+1. Confirmer une sauvegarde restaurable et l’autorisation de publier. Appliquer **uniquement** `202612030001_restaurant_contact_messaging` pour préparer la messagerie et la lecture privée du contact. Les réglages de contact des restaurants restent désactivés par défaut.
+2. Déployer le code qui ne lit plus le numéro directement depuis la fiche restaurant ; vérifier que le catalogue et les écrans restaurant et administration répondent.
+3. Appliquer **ensuite** `20261208143244_private_restaurant_whatsapp`. Ne pas grouper les deux migrations avant la mise en ligne de l’application : l’ancienne version utilise des sélections trop larges. Vérifier les deux rôles web et la lecture opérationnelle. Aucun bouton ni messagerie n’est activé pour un établissement sans validation.

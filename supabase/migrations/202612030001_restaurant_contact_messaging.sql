@@ -125,3 +125,15 @@ language sql stable security definer set search_path=public,pg_temp as $$
 $$;
 revoke all on function public.public_restaurant_contact(uuid) from public;
 grant execute on function public.public_restaurant_contact(uuid) to anon,authenticated;
+
+-- Operational reads still work after the later column restriction. Managers
+-- and platform admins can read the saved number without publishing it.
+create function public.restaurant_operational_whatsapp(target uuid)
+returns text language sql stable security definer set search_path=pg_catalog,pg_temp as $$
+  select r.whatsapp
+  from public.restaurants as r
+  where r.id=target and auth.uid() is not null
+    and (public.is_admin() or public.can_manage_restaurant(r.id))
+$$;
+revoke all on function public.restaurant_operational_whatsapp(uuid) from public,anon;
+grant execute on function public.restaurant_operational_whatsapp(uuid) to authenticated;

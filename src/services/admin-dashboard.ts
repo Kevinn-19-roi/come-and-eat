@@ -9,7 +9,7 @@ export async function getAdminDashboardData():Promise<AdminDashboardData>{
   db.from('orders').select('id,reference,customer_name,fulfillment,total,payment_status,created_at').gte('created_at',start.toISOString()).order('created_at',{ascending:false}).limit(8),
   db.from('restaurant_orders').select('status').in('status',['pending','confirmed','preparing']),
   db.from('products').select('*',{count:'exact',head:true}).eq('availability',false).eq('is_archived',false),
-  db.from('restaurants').select('*',{count:'exact',head:true}).eq('validation_status','pending_review'),
+  db.from('restaurants').select('id',{count:'exact',head:true}).eq('validation_status','pending_review'),
   db.from('seller_applications').select('*',{count:'exact',head:true}).in('status',['submitted','under_review']),
   db.rpc('admin_dashboard_counts'),
   db.from('restaurants').select('id,name,validation_status,created_at').order('created_at',{ascending:false}).limit(5),

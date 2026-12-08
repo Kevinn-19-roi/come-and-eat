@@ -1,4 +1,5 @@
 import "server-only";
+import { getOperationalWhatsApp, restaurantManagementFields } from "@/lib/supabase/restaurant-contact";
 import { createClient } from "@/lib/supabase/server";
 
 export const fcfa = (value: number) =>
@@ -130,9 +131,9 @@ export async function getVendorMedia(userId: string, restaurantId?: string) {
 }
 export async function getVendorRestaurant(restaurantId: string) {
   const db = await createClient();
-  const [{ data: restaurant, error }, { data: cuisines }, { data: hours }] =
+  const [{ data: restaurant, error }, { data: cuisines }, { data: hours }, whatsapp] =
     await Promise.all([
-      db.from("restaurants").select("*").eq("id", restaurantId).single(),
+      db.from("restaurants").select(restaurantManagementFields).eq("id", restaurantId).single(),
       db
         .from("restaurant_cuisine_types")
         .select("cuisine_type_id")
@@ -142,10 +143,11 @@ export async function getVendorRestaurant(restaurantId: string) {
         .select("*")
         .eq("restaurant_id", restaurantId)
         .order("day_of_week"),
+      getOperationalWhatsApp(db, restaurantId),
     ]);
   if (error) throw error;
   return {
-    restaurant,
+    restaurant: { ...restaurant, whatsapp },
     cuisineIds: (cuisines ?? []).map((row) => row.cuisine_type_id),
     hours: hours ?? [],
   };

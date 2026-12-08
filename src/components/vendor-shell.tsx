@@ -8,7 +8,7 @@ import type { VendorRestaurant } from '@/lib/auth/vendor';
 
 const links = [
   ['/vendor', '▦', 'Tableau de bord'], ['/vendor/orders', '◴', 'Commandes'],
-  ['/vendor/products', '□', 'Produits'], ['/vendor/restaurant', '⌂', 'Mon restaurant'],
+  ['/vendor/products', '□', 'Produits'], ['/vendor/restaurant', '⌂', 'Mon restaurant'], ['/vendor/messages', '✉', 'Messages'],
   ['/vendor/media', '▧', 'Photos'], ['/vendor/hours', '◷', 'Horaires'],
   ['/vendor/promotions', '%', 'Promotions'],
 ] as const;

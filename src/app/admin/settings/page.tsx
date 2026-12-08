@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdminHeader } from "@/components/admin-ui";
 import { SubmitButton } from "@/components/vendor-forms";
 import { saveCommissionSetting, saveEmailSettings, saveSiteSetting } from "@/app/admin/actions";
+import { isOrderSettingEnabled } from '@/lib/order-availability';
 import { requireAdmin } from "@/lib/auth/admin";
 import { isEmailProviderConfigured } from "@/lib/notifications/provider";
 import { getAdminContent } from "@/services/admin-marketplace";
@@ -27,11 +28,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
           <input type="hidden" name="key" value="platform" />
           <h2>Prise de commandes</h2>
           <input type="hidden" name="ordering_enabled" value="false" />
-          <label className="check-row"><input type="checkbox" name="ordering_enabled" defaultChecked={platform.ordering_enabled !== "false"} />La plateforme accepte les commandes</label>
+          <label className="check-row"><input type="checkbox" name="ordering_enabled" value="true" defaultChecked={isOrderSettingEnabled(platform.ordering_enabled)} />La plateforme accepte les commandes</label>
           <input type="hidden" name="delivery_enabled" value="false" />
-          <label className="check-row"><input type="checkbox" name="delivery_enabled" defaultChecked={platform.delivery_enabled !== "false"} />Livraison proposée</label>
+          <label className="check-row"><input type="checkbox" name="delivery_enabled" value="true" defaultChecked={isOrderSettingEnabled(platform.delivery_enabled)} />Livraison proposée</label>
           <input type="hidden" name="pickup_enabled" value="false" />
-          <label className="check-row"><input type="checkbox" name="pickup_enabled" defaultChecked={platform.pickup_enabled !== "false"} />Retrait proposé</label>
+          <label className="check-row"><input type="checkbox" name="pickup_enabled" value="true" defaultChecked={isOrderSettingEnabled(platform.pickup_enabled)} />Retrait proposé</label>
           <button className="btn btn-dark">Enregistrer</button>
         </form>
         <form action={saveCommissionSetting} className="admin-card vendor-form">

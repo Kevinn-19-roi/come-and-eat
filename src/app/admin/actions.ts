@@ -343,6 +343,7 @@ export async function saveSiteSetting(form: FormData) {
   if (error) throw error;
   revalidatePath("/admin/content");
   revalidatePath("/admin/settings");
+  if (key === "platform") revalidatePath("/checkout");
   revalidatePath("/");
 }
 export async function saveCommissionSetting(form: FormData) {

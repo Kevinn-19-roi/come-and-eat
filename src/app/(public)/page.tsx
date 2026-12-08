@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProductCard } from '@/components/product-card';
@@ -5,6 +6,8 @@ import { RestaurantCard } from '@/components/restaurant-card';
 import { siteConfig } from '@/config/site';
 import { getAlreadyOrderedProducts, getFavoriteIds } from '@/services/public-marketplace';
 import { catalogRepository, marketplaceRepositories } from '@/services/repositories';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const fallbackImages = ['/images/burger.svg', '/images/alloco.svg', '/images/bissap.svg'];
 
@@ -26,7 +29,7 @@ export default async function Home() {
         <div className="hero-actions"><Link href="/restaurants" className="btn btn-orange">Découvrir les restaurants <span aria-hidden>→</span></Link><Link href="/menu" className="btn btn-ghost">Voir tous les plats</Link></div>
         <div className="hero-proof"><span>{siteConfig.delivery.promise}</span><span>Livraison ou retrait</span></div>
       </div>
-      <div className="marketplace-hero-visual">{featured ? <Link href={`/menu/${featured.slug}`}><span className="hero-food-frame">{featured.image ? <Image src={featured.image.url} alt={featured.name} fill priority sizes="(max-width: 800px) 94vw, 44vw" /> : <Image src={siteConfig.hero.featuredProduct.image} alt={featured.name} fill priority sizes="(max-width: 800px) 94vw, 44vw" />}</span><span className="hero-food-label"><small>À découvrir</small><strong>{featured.name}</strong><span>{featured.restaurantName ?? siteConfig.brand.name}</span></span></Link> : null}</div>
+      <div className="marketplace-hero-visual">{featured ? <Link href={`/menu/${featured.slug}`}><span className="hero-food-frame">{featured.image ? <Image src={featured.image.url} alt={featured.name} fill priority sizes="(max-width: 800px) 94vw, 44vw" /> : <Image src={siteConfig.hero.featuredProduct.image} alt="" fill priority sizes="(max-width: 800px) 94vw, 44vw" />}</span><span className="hero-food-label"><small>À découvrir</small><strong>{featured.name}</strong><span>{featured.restaurantName ?? siteConfig.brand.name}</span></span></Link> : null}</div>
     </div></section>
 
     <section className="section marketplace-categories"><div className="store-container"><div className="section-head"><div><p className="section-kicker">Explorer</p><h2>Qu’est-ce qui vous ferait plaisir ?</h2></div><Link href="/menu" className="quiet-link">Toute la carte <span>→</span></Link></div><div className="category-rail">{categories.filter(item => item.visible).slice(0, 10).map((category, index) => <Link href={`/menu?category=${category.slug}`} key={category.id} className="market-category"><span>{category.image?.url ? <Image src={category.image.url} alt="" fill sizes="120px" /> : <Image src={fallbackImages[index % fallbackImages.length]} alt="" fill sizes="120px" />}</span><strong>{category.name}</strong></Link>)}</div></div></section>

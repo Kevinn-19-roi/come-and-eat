@@ -1,4 +1,5 @@
 export const siteConfig = {
+  url: 'https://comeandeat.org',
   brand: {
     name: 'Come & Eat',
     tagline: 'Le goût qui parle',
@@ -7,7 +8,7 @@ export const siteConfig = {
   },
   contact: {
     phone: '+225 07 48 99 22 11',
-    email: 'bonjour@come-eat.local',
+    email: '',
     address: 'Abidjan, Côte d’Ivoire',
   },
   hours: 'Tous les jours · 11h–23h',
